@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración - Rincón Fit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- PANTALLA DE LOGIN -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-box">
+      <div class="login-header">
+        <span class="material-symbols-outlined login-icon">admin_panel_settings</span>
+        <h1>Panel de Administración</h1>
+        <p>Rincón Fit - Gestión de Productos</p>
+      </div>
+      
+      <form id="login-form" class="login-form">
+        <div class="form-group">
+          <label for="admin-user">Usuario</label>
+          <input type="text" id="admin-user" required placeholder="admin" autocomplete="username">
+        </div>
+        
+        <div class="form-group">
+          <label for="admin-pass">Contraseña</label>
+          <input type="password" id="admin-pass" required placeholder="••••••••" autocomplete="current-password">
+        </div>
+        
+        <button type="submit" class="btn-login">
+          <span class="material-symbols-outlined">login</span>
+          Iniciar Sesión
+        </button>
+        
+        <div id="login-error" class="login-error" style="display: none;">
+          <span class="material-symbols-outlined">error</span>
+          <span>Usuario o contraseña incorrectos</span>
+        </div>
+      </form>
+      
+      <div class="login-footer">
+        <p>💡 <strong>Usuario:</strong> admin | <strong>Contraseña:</strong> rinconfit2026</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL DE ADMINISTRACIÓN -->
+  <div id="admin-panel" class="admin-panel" style="display: none;">
+    <!-- HEADER -->
+    <header class="admin-header">
+      <div class="admin-header-content">
+        <div class="admin-brand">
+          <span class="material-symbols-outlined">storefront</span>
+          <h1>Rincón Fit - Admin</h1>
+        </div>
+        
+        <div class="admin-actions">
+          <button id="btn-view-site" class="btn-admin-action" title="Ver sitio">
+            <span class="material-symbols-outlined">visibility</span>
+            Ver Sitio
+          </button>
+          
+          <button id="btn-logout" class="btn-admin-action btn-logout" title="Cerrar sesión">
+            <span class="material-symbols-outlined">logout</span>
+            Salir
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="admin-main">
+      <!-- ESTADÍSTICAS -->
+      <section class="admin-stats">
+        <div class="stat-card">
+          <div class="stat-icon stat-total">
+            <span class="material-symbols-outlined">inventory_2</span>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="stat-total">0</span>
+            <span class="stat-label">Productos Totales</span>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon stat-available">
+            <span class="material-symbols-outlined">check_circle</span>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="stat-available">0</span>
+            <span class="stat-label">Disponibles</span>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon stat-soldout">
+            <span class="material-symbols-outlined">remove_shopping_cart</span>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="stat-soldout">0</span>
+            <span class="stat-label">Agotados</span>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon stat-featured">
+            <span class="material-symbols-outlined">star</span>
+          </div>
+          <div class="stat-info">
+            <span class="stat-number" id="stat-featured">0</span>
+            <span class="stat-label">Destacados</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACCIONES RÁPIDAS -->
+      <section class="admin-actions-bar">
+        <button id="btn-add-product" class="btn-primary">
+          <span class="material-symbols-outlined">add</span>
+          Agregar Producto
+        </button>
+        
+        <button id="btn-reset-data" class="btn-secondary">
+          <span class="material-symbols-outlined">refresh</span>
+          Restablecer Datos
+        </button>
+        
+        <button id="btn-export-data" class="btn-secondary">
+          <span class="material-symbols-outlined">download</span>
+          Exportar Datos
+        </button>
+      </section>
+
+      <!-- TABLA DE PRODUCTOS -->
+      <section class="admin-table-section">
+        <div class="table-header">
+          <h2>Gestión de Productos</h2>
+          <div class="table-filters">
+            <input type="text" id="search-product" placeholder="Buscar producto..." class="search-input">
+            <select id="filter-status" class="filter-select">
+              <option value="all">Todos</option>
+              <option value="available">Disponibles</option>
+              <option value="soldout">Agotados</option>
+              <option value="featured">Destacados</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Estado</th>
+                <th>Destacado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="products-table-body">
+              <!-- Se llena dinámicamente -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL AGREGAR/EDITAR PRODUCTO -->
+  <div id="product-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Agregar Producto</h3>
+        <button id="btn-close-modal" class="btn-close-modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      
+      <form id="product-form" class="modal-form">
+        <input type="hidden" id="product-id">
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="product-name">Nombre del Producto *</label>
+            <input type="text" id="product-name" required placeholder="Ej: Creatina Nutrex 60 Serv">
+          </div>
+          
+          <div class="form-group">
+            <label for="product-price">Precio (USD) *</label>
+            <input type="number" id="product-price" required min="0" step="0.01" placeholder="23.00">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="product-image">URL de Imagen *</label>
+          <input type="text" id="product-image" required placeholder="Creatine Nutrex 60serv.webp">
+          <small>Sube la imagen a /img/ y usa la ruta relativa</small>
+        </div>
+        
+        <div class="form-group">
+          <label for="product-description">Descripción</label>
+          <textarea id="product-description" rows="3" placeholder="Descripción del producto..."></textarea>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="product-stock">Stock (unidades)</label>
+            <input type="number" id="product-stock" min="0" placeholder="10">
+          </div>
+          
+          <div class="form-group">
+            <label for="product-badge">Badge (etiqueta)</label>
+            <input type="text" id="product-badge" placeholder="Ej: MÁS VENDIDO">
+          </div>
+        </div>
+        
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="product-available" checked>
+            <span>Disponible para la venta</span>
+          </label>
+          
+          <label class="checkbox-label">
+            <input type="checkbox" id="product-featured">
+            <span>Producto destacado</span>
+          </label>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" id="btn-cancel-modal" class="btn-secondary">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-primary">
+            <span class="material-symbols-outlined">save</span>
+            Guardar Producto
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

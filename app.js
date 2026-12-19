@@ -4,11 +4,182 @@
 
 let cart = [];
 
+
+// ==========================================================================
+// GESTIÓN DE PRODUCTOS (localStorage)
+// ==========================================================================
+
+const PRODUCTS_STORAGE_KEY = 'rinconfit_products';
+
+// Productos por defecto (se cargan si no hay productos en localStorage)
+const DEFAULT_PRODUCTS = [
+  {
+    id: 1,
+    name: 'Creatina Nutrex 60 Serv',
+    price: 23.00,
+    image: 'Creatine Nutrex 60serv.webp',
+    description: 'Pureza 100% micronizada de máxima absorción (300g). 60 servicios listos para potenciar tu fuerza.',
+    stock: 15,
+    badge: 'MÁS VENDIDO',
+    available: true,
+    featured: true
+  },
+  {
+    id: 2,
+    name: 'Creatina Nutrex 200 Serv',
+    price: 50.00,
+    image: 'Creatine Nutrex 200serv.webp',
+    description: 'Formato rinde más (1kg) con 200 dosis de 5g por porción. Máximo rendimiento y economía.',
+    stock: 8,
+    badge: 'FORMATO GIGANTE',
+    available: true,
+    featured: false
+  },
+  {
+    id: 3,
+    name: 'Creatina MuscleTech Platinum 90 Serv',
+    price: 35.00,
+    image: 'PLATINUM-CREATINE-450G-GLOWELL.png',
+    description: 'Referente mundial en rendimiento deportivo. Edición Bonus Size (450g) con 90 servicios (+10 extra) de pureza garantizada.',
+    stock: 12,
+    badge: 'BONUS SIZE',
+    available: true,
+    featured: false
+  },
+  {
+    id: 4,
+    name: 'Creatina Nutrex for Woman',
+    price: 27.00,
+    image: 'Bote de creatina Peach Mango para mujeres.png',
+    description: 'Fórmula femenina con creatina + biotina + colágeno. 30 servicios para potenciar tu fuerza, cuidar tu piel y cabello desde adentro.',
+    stock: 10,
+    badge: 'FOR WOMEN',
+    available: true,
+    featured: false
+  },
+  {
+    id: 5,
+    name: 'Creatina Nutrex Saborizada',
+    price: 30.00,
+    image: 'Creatine-Nutrex-saborizada-60serv.webp',
+    description: '60 servicios con delicioso sabor refrescante sin azúcar agregada. Próximamente disponible.',
+    stock: 0,
+    badge: 'PRÓXIMAMENTE',
+    available: false,
+    featured: false
+  }
+];
+
+function loadProducts() {
+  const stored = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+  if (stored) {
+    return JSON.parse(stored);
+  } else {
+    // Si no hay productos guardados, usar los por defecto
+    localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(DEFAULT_PRODUCTS));
+    return [...DEFAULT_PRODUCTS];
+  }
+}
+
+function renderProducts() {
+  const products = loadProducts();
+  const productsGrid = document.querySelector('.rf-products-grid');
+  
+  if (!productsGrid) return;
+  
+  // Limpiar grid existente
+  productsGrid.innerHTML = '';
+  
+  products.forEach(product => {
+    const productCard = document.createElement('div');
+    productCard.className = 'rf-product-card';
+    
+    // Badge
+    if (product.badge) {
+      const badge = document.createElement('div');
+      badge.className = 'rf-product-badge';
+      if (product.badge === 'PRÓXIMAMENTE') {
+        badge.classList.add('rf-badge-upcoming');
+      }
+      badge.textContent = product.badge;
+      productCard.appendChild(badge);
+    }
+    
+    // Imagen
+    const imgBox = document.createElement('div');
+    imgBox.className = 'rf-product-img-box';
+    const img = document.createElement('img');
+    img.src = product.image;
+    img.alt = product.name;
+    imgBox.appendChild(img);
+    productCard.appendChild(imgBox);
+    
+    // Info
+    const info = document.createElement('div');
+    info.className = 'rf-product-info';
+    
+    const title = document.createElement('h3');
+    title.className = 'rf-product-title';
+    title.textContent = product.name;
+    info.appendChild(title);
+    
+    const desc = document.createElement('p');
+    desc.className = 'rf-product-desc';
+    desc.textContent = product.description;
+    info.appendChild(desc);
+    
+    // Footer con precio y botón
+    const footer = document.createElement('div');
+    footer.className = 'rf-product-footer';
+    
+    const price = document.createElement('div');
+    price.className = 'rf-product-price';
+    price.textContent = `${product.price.toFixed(2)}`;
+    footer.appendChild(price);
+    
+    const button = document.createElement('button');
+    button.className = 'rf-add-cart-btn';
+    
+    // Verificar si el producto está disponible
+    if (!product.available || product.stock === 0) {
+      button.classList.add('rf-btn-disabled');
+      button.disabled = true;
+      
+      const icon = document.createElement('span');
+      icon.className = 'material-symbols-outlined';
+      icon.textContent = 'schedule';
+      button.appendChild(icon);
+      
+      const text = document.createTextNode(' Agotado');
+      button.appendChild(text);
+    } else {
+      const icon = document.createElement('span');
+      icon.className = 'material-symbols-outlined';
+      icon.textContent = 'add_shopping_cart';
+      button.appendChild(icon);
+      
+      const text = document.createTextNode(' Añadir');
+      button.appendChild(text);
+      
+      button.onclick = () => addToCart(product.name, product.price, product.image);
+    }
+    
+    footer.appendChild(button);
+    info.appendChild(footer);
+    productCard.appendChild(info);
+    
+    productsGrid.appendChild(productCard);
+  });
+}
+
+
+
 document.addEventListener('DOMContentLoaded', () => {
   initCartListeners();
   initFormListener();
   initHeaderScrollListener();
   initUbicacionToggle();
+  renderProducts(); // Renderizar productos dinámicamente
 });
 
 function initUbicacionToggle() {
@@ -177,43 +348,95 @@ function updateCartUI() {
 
   const { total } = getCartTotals();
   if (totalPriceElem) {
-    totalPriceElem.textContent = `$${total.toFixed(2)}`;
+    totalPriceElem.textContent = `${total.toFixed(2)}`;
   }
 
-  // Renderizar items
+  // Renderizar items de forma segura (sin innerHTML)
   if (!itemsContainer) return;
 
+  // Limpiar el container de forma segura
+  while (itemsContainer.firstChild) {
+    itemsContainer.removeChild(itemsContainer.firstChild);
+  }
+
   if (cart.length === 0) {
-    itemsContainer.innerHTML = `
-      <div style="text-align:center; padding: 30px 10px; color: #777;">
-        <span class="material-symbols-outlined" style="font-size:48px; color:#ccc;">shopping_cart</span>
-        <p style="margin-top:10px; font-weight:600;">Tu carrito está vacío</p>
-        <p style="font-size:12px;">Agrega tus productos favoritos desde el catálogo.</p>
-      </div>
-    `;
+    const emptyDiv = document.createElement('div');
+    emptyDiv.style.cssText = 'text-align:center; padding: 30px 10px; color: #777;';
+    
+    const icon = document.createElement('span');
+    icon.className = 'material-symbols-outlined';
+    icon.style.cssText = 'font-size:48px; color:#ccc;';
+    icon.textContent = 'shopping_cart';
+    
+    const title = document.createElement('p');
+    title.style.cssText = 'margin-top:10px; font-weight:600;';
+    title.textContent = 'Tu carrito está vacío';
+    
+    const desc = document.createElement('p');
+    desc.style.cssText = 'font-size:12px;';
+    desc.textContent = 'Agrega tus productos favoritos desde el catálogo.';
+    
+    emptyDiv.appendChild(icon);
+    emptyDiv.appendChild(title);
+    emptyDiv.appendChild(desc);
+    itemsContainer.appendChild(emptyDiv);
     return;
   }
 
-  let html = '';
   cart.forEach((item, index) => {
     const itemTotal = (item.price * item.quantity).toFixed(2);
-    html += `
-      <div class="rf-cart-item-row">
-        <img src="${item.imgUrl}" alt="${item.name}" class="rf-cart-item-img">
-        <div class="rf-cart-item-details">
-          <div class="rf-cart-item-name">${item.name}</div>
-          <div class="rf-cart-item-price">$${itemTotal}</div>
-        </div>
-        <div class="rf-cart-qty-controls">
-          <button type="button" class="rf-qty-btn" onclick="updateQuantity(${index}, -1)">-</button>
-          <span style="font-weight:bold; font-size:13px;">${item.quantity}</span>
-          <button type="button" class="rf-qty-btn" onclick="updateQuantity(${index}, 1)">+</button>
-        </div>
-      </div>
-    `;
+    
+    const rowDiv = document.createElement('div');
+    rowDiv.className = 'rf-cart-item-row';
+    
+    const img = document.createElement('img');
+    img.src = item.imgUrl;
+    img.alt = item.name;
+    img.className = 'rf-cart-item-img';
+    
+    const detailsDiv = document.createElement('div');
+    detailsDiv.className = 'rf-cart-item-details';
+    
+    const nameDiv = document.createElement('div');
+    nameDiv.className = 'rf-cart-item-name';
+    nameDiv.textContent = item.name;
+    
+    const priceDiv = document.createElement('div');
+    priceDiv.className = 'rf-cart-item-price';
+    priceDiv.textContent = `${itemTotal}`;
+    
+    detailsDiv.appendChild(nameDiv);
+    detailsDiv.appendChild(priceDiv);
+    
+    const qtyControls = document.createElement('div');
+    qtyControls.className = 'rf-cart-qty-controls';
+    
+    const minusBtn = document.createElement('button');
+    minusBtn.type = 'button';
+    minusBtn.className = 'rf-qty-btn';
+    minusBtn.textContent = '-';
+    minusBtn.onclick = () => updateQuantity(index, -1);
+    
+    const qtySpan = document.createElement('span');
+    qtySpan.style.cssText = 'font-weight:bold; font-size:13px;';
+    qtySpan.textContent = item.quantity;
+    
+    const plusBtn = document.createElement('button');
+    plusBtn.type = 'button';
+    plusBtn.className = 'rf-qty-btn';
+    plusBtn.textContent = '+';
+    plusBtn.onclick = () => updateQuantity(index, 1);
+    
+    qtyControls.appendChild(minusBtn);
+    qtyControls.appendChild(qtySpan);
+    qtyControls.appendChild(plusBtn);
+    
+    rowDiv.appendChild(img);
+    rowDiv.appendChild(detailsDiv);
+    rowDiv.appendChild(qtyControls);
+    
+    itemsContainer.appendChild(rowDiv);
   });
-
-  itemsContainer.innerHTML = html;
 }
 
 function initFormListener() {
