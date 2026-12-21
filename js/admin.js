@@ -518,13 +518,7 @@ function handleExportData() {
 // ==========================================================================
 
 function clearAdminData() {
-  if (confirm('¿Estás seguro de que quieres limpiar los datos?
-
-Esto eliminará:
-- Sesión de administrador
-- Caché del navegador
-
-Los productos NO se perderán.')) {
+  if (confirm('¿Estás seguro de que quieres limpiar los datos?\n\nEsto eliminará:\n- Sesión de administrador\n- Caché del navegador\n\nLos productos NO se perderán.')) {
     try {
       // Limpiar sessionStorage (sesión de login)
       sessionStorage.removeItem('rinconfit_admin_session');
@@ -537,9 +531,7 @@ Los productos NO se perderán.')) {
       }
       
       // Mostrar mensaje
-      alert('✅ Datos limpiados correctamente.
-
-Por favor, intenta iniciar sesión nuevamente.');
+      alert('✅ Datos limpiados correctamente.\n\nPor favor, intenta iniciar sesión nuevamente.');
       
       // Recargar la página
       window.location.reload();
