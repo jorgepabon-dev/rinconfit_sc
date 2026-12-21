@@ -17,7 +17,7 @@ const DEFAULT_PRODUCTS = [
     id: 1,
     name: 'Creatina Nutrex 60 Serv',
     price: 23.00,
-    image: 'Creatine Nutrex 60serv.webp',
+    image: 'img/productos/Creatine Nutrex 60serv.webp',
     description: 'Pureza 100% micronizada de máxima absorción (300g). 60 servicios listos para potenciar tu fuerza.',
     stock: 15,
     badge: 'MÁS VENDIDO',
@@ -28,7 +28,7 @@ const DEFAULT_PRODUCTS = [
     id: 2,
     name: 'Creatina Nutrex 200 Serv',
     price: 50.00,
-    image: 'Creatine Nutrex 200serv.webp',
+    image: 'img/productos/Creatine Nutrex 200serv.webp',
     description: 'Formato rinde más (1kg) con 200 dosis de 5g por porción. Máximo rendimiento y economía.',
     stock: 8,
     badge: 'FORMATO GIGANTE',
@@ -39,7 +39,7 @@ const DEFAULT_PRODUCTS = [
     id: 3,
     name: 'Creatina MuscleTech Platinum 90 Serv',
     price: 35.00,
-    image: 'PLATINUM-CREATINE-450G-GLOWELL.png',
+    image: 'img/productos/PLATINUM-CREATINE-450G-GLOWELL.png',
     description: 'Referente mundial en rendimiento deportivo. Edición Bonus Size (450g) con 90 servicios (+10 extra) de pureza garantizada.',
     stock: 12,
     badge: 'BONUS SIZE',
@@ -50,7 +50,7 @@ const DEFAULT_PRODUCTS = [
     id: 4,
     name: 'Creatina Nutrex for Woman',
     price: 27.00,
-    image: 'Bote de creatina Peach Mango para mujeres.png',
+    image: 'img/productos/Bote de creatina Peach Mango para mujeres.png',
     description: 'Fórmula femenina con creatina + biotina + colágeno. 30 servicios para potenciar tu fuerza, cuidar tu piel y cabello desde adentro.',
     stock: 10,
     badge: 'FOR WOMEN',
@@ -61,7 +61,7 @@ const DEFAULT_PRODUCTS = [
     id: 5,
     name: 'Creatina Nutrex Saborizada',
     price: 30.00,
-    image: 'Creatine-Nutrex-saborizada-60serv.webp',
+    image: 'img/productos/Creatine-Nutrex-saborizada-60serv.webp',
     description: '60 servicios con delicioso sabor refrescante sin azúcar agregada. Próximamente disponible.',
     stock: 0,
     badge: 'PRÓXIMAMENTE',
@@ -70,10 +70,18 @@ const DEFAULT_PRODUCTS = [
   }
 ];
 
+function normalizeProductImage(imgPath) {
+  if (!imgPath) return '';
+  if (imgPath.startsWith('img/') || imgPath.startsWith('http') || imgPath.startsWith('data:') || imgPath.startsWith('/')) {
+    return imgPath;
+  }
+  return `img/productos/${imgPath}`;
+}
+
 function loadProducts() {
   const stored = localStorage.getItem(PRODUCTS_STORAGE_KEY);
   if (stored) {
-    return JSON.parse(stored);
+    return JSON.parse(stored).map(p => ({ ...p, image: normalizeProductImage(p.image) }));
   } else {
     // Si no hay productos guardados, usar los por defecto
     localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(DEFAULT_PRODUCTS));
@@ -275,7 +283,7 @@ function initCartListeners() {
 
 // Estado del sabor seleccionado para Nutrex for Woman
 let womanSelectedFlavor = 'Peach Mango';
-let womanSelectedImg = 'Bote de creatina Peach Mango para mujeres.png';
+let womanSelectedImg = 'img/productos/Bote de creatina Peach Mango para mujeres.png';
 
 function selectFlavorWoman(btn, flavor, imgSrc) {
   womanSelectedFlavor = flavor;
