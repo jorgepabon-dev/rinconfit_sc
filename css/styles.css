@@ -1490,23 +1490,17 @@ body.rf-splash-active {
 }
 
 .rf-splash-logo {
-  font-family: 'Sora', sans-serif;
-  font-size: clamp(38px, 9vw, 64px);
-  font-weight: 800;
-  color: var(--text-light);
   display: flex;
   align-items: center;
-  gap: 14px;
-  letter-spacing: -0.5px;
+  justify-content: center;
 }
 
-.rf-splash-dot {
-  width: clamp(12px, 2.5vw, 18px);
-  height: clamp(12px, 2.5vw, 18px);
-  border-radius: 50%;
-  background-color: var(--gold-light);
-  box-shadow: 0 0 24px rgba(245, 196, 0, 0.8);
-  animation: rf-splash-pulse 1.2s ease-in-out infinite;
+.rf-splash-img {
+  display: block;
+  width: clamp(150px, 34vw, 220px);
+  height: auto;
+  border-radius: 28px;
+  animation: rf-splash-pulse 2.2s ease-in-out infinite;
 }
 
 .rf-splash-tagline {
@@ -1542,8 +1536,8 @@ body.rf-splash-active {
 }
 
 @keyframes rf-splash-pulse {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(245, 196, 0, 0.8); }
-  50% { transform: scale(1.35); box-shadow: 0 0 36px rgba(245, 196, 0, 1); }
+  0%, 100% { box-shadow: 0 0 40px rgba(245, 196, 0, 0.35); }
+  50% { box-shadow: 0 0 70px rgba(245, 196, 0, 0.6); }
 }
 
 @keyframes rf-splash-fade {
@@ -1558,7 +1552,7 @@ body.rf-splash-active {
 
 @media (prefers-reduced-motion: reduce) {
   .rf-splash-content,
-  .rf-splash-dot,
+  .rf-splash-img,
   .rf-splash-tagline,
   .rf-splash-bar span {
     animation: none;
