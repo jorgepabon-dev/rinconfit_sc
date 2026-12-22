@@ -1499,7 +1499,6 @@ body.rf-splash-active {
   display: block;
   width: clamp(150px, 34vw, 220px);
   height: auto;
-  border-radius: 28px;
   animation: rf-splash-pulse 2.2s ease-in-out infinite;
 }
 
