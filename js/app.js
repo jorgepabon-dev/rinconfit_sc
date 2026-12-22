@@ -528,3 +528,23 @@ function initFormListener() {
     window.open(urlWa, '_blank');
   });
 }
+
+// ==========================================================================
+// SPLASH SCREEN (LOGO ANIMADO AL ENTRAR)
+// ==========================================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  const splash = document.getElementById('rf-splash');
+  if (!splash) return;
+
+  document.body.classList.add('rf-splash-active');
+
+  const hideSplash = () => {
+    splash.classList.add('rf-splash-out');
+    document.body.classList.remove('rf-splash-active');
+    setTimeout(() => splash.remove(), 800);
+  };
+
+  // El logo se muestra 3 segundos; luego se desvanece y la página sigue normal
+  setTimeout(hideSplash, 3000);
+});

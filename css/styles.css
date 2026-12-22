@@ -1454,3 +1454,113 @@ a.rf-direct-card:hover .rf-direct-icon-box {
   color: #fff;
   font-weight: 600;
 }
+
+/* ==========================================================================
+   SPLASH SCREEN (LOGO ANIMADO AL ENTRAR)
+   ========================================================================== */
+
+body.rf-splash-active {
+  overflow: hidden;
+}
+
+.rf-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(245, 196, 0, 0.12) 0%, rgba(18, 20, 20, 0) 55%),
+    var(--bg-dark);
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.rf-splash.rf-splash-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.rf-splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: rf-splash-pop 1s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.rf-splash-logo {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(38px, 9vw, 64px);
+  font-weight: 800;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  letter-spacing: -0.5px;
+}
+
+.rf-splash-dot {
+  width: clamp(12px, 2.5vw, 18px);
+  height: clamp(12px, 2.5vw, 18px);
+  border-radius: 50%;
+  background-color: var(--gold-light);
+  box-shadow: 0 0 24px rgba(245, 196, 0, 0.8);
+  animation: rf-splash-pulse 1.2s ease-in-out infinite;
+}
+
+.rf-splash-tagline {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: rgba(255, 255, 255, 0.55);
+  animation: rf-splash-fade 1.2s ease 0.4s both;
+}
+
+.rf-splash-bar {
+  width: 160px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.rf-splash-bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transform-origin: left;
+  animation: rf-splash-progress 3s linear forwards;
+}
+
+@keyframes rf-splash-pop {
+  from { opacity: 0; transform: scale(0.82) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes rf-splash-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(245, 196, 0, 0.8); }
+  50% { transform: scale(1.35); box-shadow: 0 0 36px rgba(245, 196, 0, 1); }
+}
+
+@keyframes rf-splash-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rf-splash-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-splash-content,
+  .rf-splash-dot,
+  .rf-splash-tagline,
+  .rf-splash-bar span {
+    animation: none;
+  }
+}
